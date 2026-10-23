@@ -1,0 +1,19 @@
+{
+  "name": "strengths-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local strengths reflection across 34 CliftonStrengths themes, with original questions.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test",
+    "start:google": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.3.1"
+  }
+}
