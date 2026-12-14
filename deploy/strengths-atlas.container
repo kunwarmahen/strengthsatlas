@@ -1,0 +1,21 @@
+[Unit]
+Description=Strengths Atlas
+After=network-online.target
+
+[Container]
+Image=localhost/strengths-atlas:latest
+ContainerName=strengths-atlas
+PublishPort=3174:3174
+Volume=strengths-atlas-data:/data:Z
+EnvironmentFile=%h/strengths-atlas/.env
+# Overrides for the container (take precedence over the env file)
+Environment=HOST=0.0.0.0 PORT=3174 DATA_DIR=/data
+Environment=APP_ORIGIN=http://asus-aspire.singhs:3174
+Environment=GOOGLE_REDIRECT_URI=http://asus-aspire.singhs:3174/auth/google/callback
+Environment=ALLOWED_ORIGINS=http://192.168.1.111:3174,http://asus-aspire:3174,http://asus-aspire.local:3174
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
